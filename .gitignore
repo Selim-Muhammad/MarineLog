@@ -1,0 +1,16 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/shelf
+/.idea/modules.xml
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
