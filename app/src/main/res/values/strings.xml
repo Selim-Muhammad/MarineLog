@@ -1,3 +1,50 @@
+
 <resources>
     <string name="app_name">MarineLog</string>
+    <string name="app_tagline">Discover, record, protect.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Sightings -->
+    <string name="my_sightings">My Sightings</string>
+    <string name="add_sighting">Add Sighting</string>
+    <string name="edit_sighting">Edit Sighting</string>
+    <string name="delete_sighting">Delete Sighting</string>
+    <string name="save_sighting">Save Sighting</string>
+    <string name="no_sightings">No sightings recorded yet</string>
+
+    <!-- Sighting fields -->
+    <string name="species_name">Species Name</string>
+    <string name="location">Location</string>
+    <string name="date">Date</string>
+    <string name="notes">Notes</string>
+    <string name="category">Category</string>
+
+    <!-- Species Explorer -->
+    <string name="species_explorer">Species Explorer</string>
+    <string name="search_species">Search marine species</string>
+    <string name="species_details">Species Details</string>
+
+    <!-- Actions -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="retry">Retry</string>
+
+    <!-- Settings -->
+    <string name="language">Language</string>
+    <string name="english">English</string>
+    <string name="arabic">Arabic</string>
+    <string name="dark_mode">Dark Mode</string>
+
+    <!-- Dashboard -->
+    <string name="welcome_title">Welcome to MarineLog</string>
+    <string name="welcome_message">Your marine-life discovery journal</string>
+    <string name="total_sightings">Total Sightings</string>
+    <string name="species_discovered">Species Discovered</string>
 </resources>
