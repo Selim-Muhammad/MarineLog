@@ -72,3 +72,40 @@ Executed the commands in the Android Studio terminal, checked the staged files, 
 
 
 ---
+
+## Entry 4 — Gradle Dependencies and Material 3 Theme
+**Date:** 23/11/2026
+
+**Prompt / Request:**
+
+Help me implement the next stage of MarineLog using the architecture established in my design presentation. Let's make the required Android dependencies.
+
+**AI Response:**
+
+suggested Gradle dependencies for Room, Navigation Compose, Retrofit, Kotlin Serialization, and Google Play Location Services, along with an initial Material 3 theme and starter interface.
+
+reviewed the proposed implementation, adapted the Gradle configuration to my existing project, and provided instructions for integrating the dependencies and theme files.
+
+
+**Why It Worked:**
+
+The dependency configuration prepared MarineLog for local database storage, navigation, API integration, and GPS functionality.
+
+Material Theme Builder allowed me to create a consistent ocean-themed interface using teal (`#00838F`) and coral (`#FF7A59`) as the main colours.
+
+The resulting theme provides consistent styling for the application's interface and supports both light and dark modes.
+
+**How I Verified It:**
+
+Successfully synchronised Gradle and ran `.\gradlew.bat :app:assembleDebug`, receiving `BUILD SUCCESSFUL`.
+
+Exported the colour palette from Material Theme Builder and integrated it into the project.
+
+Rebuilt the application after updating the theme files and confirmed that compilation succeeded.
+
+Launched MarineLog on the Android emulator and visually confirmed that the ocean gradient, typography, Material 3 card, buttons, and floating action button displayed correctly.
+
+Committed and pushed the changes to GitHub.
+
+---
+
