@@ -1,7 +1,7 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MarineLog</string>
-    <string name="app_tagline">Discover, record, protect.</string>
+    <string name="app_tagline">Discover. Record. Explore.</string>
 
     <!-- Navigation -->
     <string name="nav_home">Home</string>
@@ -47,4 +47,38 @@
     <string name="welcome_message">Your marine-life discovery journal</string>
     <string name="total_sightings">Total Sightings</string>
     <string name="species_discovered">Species Discovered</string>
+
+    <!-- Screen titles -->
+    <string name="title_journal">Sightings Journal</string>
+    <string name="title_new_sighting">New sighting</string>
+    <string name="title_explore">Explore species</string>
+    <string name="title_settings">Settings</string>
+
+    <!-- Accessibility -->
+    <string name="cd_close">Close</string>
+    <string name="cd_back">Navigate back</string>
+
+    <!-- Temporary placeholders -->
+    <string name="placeholder_label">Planned – not implemented yet</string>
+    <string name="placeholder_dashboard">Animated statistics, the monthly chart and recent sightings will appear here once the Room database is connected.</string>
+    <string name="placeholder_journal">The searchable Room-backed list of sightings, with filters, edit and delete, will appear here.</string>
+    <string name="placeholder_add_edit">The sighting form (species, observed date, notes, optional current location) with validation will appear here.</string>
+    <string name="placeholder_explorer">Search results from the WoRMS species API, with group filters and loading, empty and error states, will appear here.</string>
+    <string name="placeholder_detail">Taxonomy details loaded from the WoRMS API will appear here.</string>
+    <string name="placeholder_settings">The English / Arabic language choice and privacy information will appear here.</string>
+
+    <!-- Temporary navigation test controls -->
+    <string name="nav_test_heading">Navigation test</string>
+    <string name="nav_test_note">Temporary buttons to check the navigation routes. No data is loaded or saved.</string>
+    <string name="nav_test_edit">Open Edit route for sighting #%1$d</string>
+    <string name="nav_test_species">Open Species Details (example AphiaID %1$d)</string>
+    <string name="nav_test_log_sighting">Log a sighting of this species</string>
+    <string name="example_species_name">Example species</string>
+
+    <!-- Route argument display -->
+    <string name="route_info_heading">Route arguments received</string>
+    <string name="route_info_mode_add">Mode: Add new sighting</string>
+    <string name="route_info_mode_edit">Mode: Edit sighting #%1$d</string>
+    <string name="route_info_species">Pre-filled species: %1$s</string>
+    <string name="route_info_aphia">AphiaID: %1$d</string>
 </resources>
