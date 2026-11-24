@@ -109,3 +109,128 @@ Committed and pushed the changes to GitHub.
 
 ---
 
+## Entry 5 — Creating Missing Vector Assets
+**Date:** 24/11/2026
+
+**Prompt / Request:**
+
+How can I add a Settings icon when the required icon does not appear in Android Studio's Vector Asset Studio?
+
+**AI Response:**
+
+Suggested creating a drawable resource file manually using XML vector path data as an alternative to Vector Asset Studio.
+
+Also helped resolve an XML processing instruction error that occurred during compilation.
+
+**Why It Worked:**
+
+Creating the vector drawable manually allowed me to use the required Settings icon without relying on the available icons in Vector Asset Studio.
+
+Vector drawables maintain their quality at different screen sizes and support the application's Material 3 colour scheme.
+
+**How I Verified It:**
+
+Created the Settings drawable resource and checked its appearance in Android Studio.
+
+Successfully compiled the application after resolving the XML error.
+
+Verified that the Settings icon displayed correctly in the bottom navigation bar on the Android emulator.
+
+Committed and pushed the vector assets to GitHub.
+
+---
+
+## Entry 6 — Screen Organisation and Type-Safe Navigation
+**Date:** 24/11/2026
+
+**Prompt / Request:**
+
+How should I organise the six screens from my design presentation into separate Kotlin packages and pass information between them using Navigation Compose?
+
+**AI Response:**
+
+Provided an implementation using separate screen files, reusable components, serializable navigation routes and a shared bottom navigation bar.
+
+Reviewed the implementation and explained how to integrate the individual files into my existing project.
+
+**Why It Worked:**
+
+Separating the screens into individual packages improved code organisation and maintainability.
+
+Type-safe navigation allowed information such as sighting IDs, species identifiers and species names to be passed between screens.
+
+Moving the interface code into separate files reduced the responsibilities of MainActivity.kt.
+
+**How I Verified It:**
+
+Created the required packages and integrated the Kotlin files individually.
+
+Compiled the application after adding each file to identify errors early.
+
+Launched the application on the Android emulator and confirmed that all six screens were accessible.
+
+Committed and pushed the implementation to GitHub.
+
+---
+
+## Entry 7 — Resolving Conflicting Overloads
+**Date:** 24/11/2026
+
+**Prompt / Request:**
+
+Why am I receiving conflicting overload errors for MarineLogNavHost() and navigateToTopLevel() when compiling my application?
+
+**AI Response:**
+
+Identified that the errors indicated duplicate function definitions in MarineLogApp.kt and MarineLogNavHost.kt.
+
+Suggested replacing the incorrect contents of MarineLogApp.kt while leaving MarineLogNavHost.kt unchanged.
+
+**Why It Worked:**
+
+Removing the duplicate function definitions resolved the conflicting overload errors.
+
+Keeping the application shell and navigation graph in separate files maintained the intended application architecture.
+
+**How I Verified It:**
+
+Corrected the contents of MarineLogApp.kt.
+
+Ran `.\gradlew.bat :app:assembleDebug` and received BUILD SUCCESSFUL.
+
+Launched the application on the Android emulator and confirmed that the navigation system worked correctly.
+
+---
+
+## Entry 8 — Navigation Testing and Verification
+**Date:** 24/11/2026
+
+**Prompt / Request:**
+
+How can I verify that navigation between my screens works correctly and that route arguments are preserved?
+
+**AI Response:**
+
+Suggested a series of tests covering screen transitions, route arguments, bottom navigation visibility, back navigation, screen rotation and dark mode.
+
+**Why It Worked:**
+
+Testing each navigation route individually helped verify that screens were connected correctly.
+
+Testing screen rotation ensured that navigation state and route arguments were preserved when the device orientation changed.
+
+Testing both light and dark modes helped verify that the Material 3 theme was applied consistently.
+
+**How I Verified It:**
+
+Performed all 12 navigation and interface tests on the Android emulator.
+
+Confirmed that sighting IDs, species identifiers and species names were passed correctly between screens.
+
+Verified back navigation, screen rotation and bottom navigation visibility.
+
+Tested the application in both light and dark modes.
+
+Captured screenshots during testing and confirmed that all tests passed.
+
+---
