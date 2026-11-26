@@ -1,0 +1,36 @@
+package com.selim.marinelog.ui
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.selim.marinelog.MarineLogApplication
+import com.selim.marinelog.ui.journal.JournalViewModel
+import com.selim.marinelog.ui.sighting.AddEditSightingViewModel
+
+object AppViewModelProvider {
+
+    val Factory: ViewModelProvider.Factory = viewModelFactory {
+
+        initializer {
+            JournalViewModel(
+                repository = marineLogApplication()
+                    .container.sightingRepository
+            )
+        }
+
+        initializer {
+            AddEditSightingViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repository = marineLogApplication()
+                    .container.sightingRepository,
+            )
+        }
+    }
+}
+
+private fun CreationExtras.marineLogApplication(): MarineLogApplication =
+    checkNotNull(
+        this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
+    ) as MarineLogApplication
