@@ -8,6 +8,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.selim.marinelog.MarineLogApplication
 import com.selim.marinelog.ui.journal.JournalViewModel
 import com.selim.marinelog.ui.sighting.AddEditSightingViewModel
+import com.selim.marinelog.ui.species.SpeciesDetailViewModel
+import com.selim.marinelog.ui.species.SpeciesExplorerViewModel
 
 object AppViewModelProvider {
 
@@ -25,6 +27,21 @@ object AppViewModelProvider {
                 savedStateHandle = createSavedStateHandle(),
                 repository = marineLogApplication()
                     .container.sightingRepository,
+            )
+        }
+
+        initializer {
+            SpeciesExplorerViewModel(
+                repository = marineLogApplication()
+                    .container.speciesRepository,
+            )
+        }
+
+        initializer {
+            SpeciesDetailViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repository = marineLogApplication()
+                    .container.speciesRepository,
             )
         }
     }
