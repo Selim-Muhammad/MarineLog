@@ -507,3 +507,113 @@ Both completed successfully. I then installed the updated
 APK and completed all 13 manual functional tests.
 
 ---
+
+## Entry 19 — GPS Location Acquisition
+
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How can FusedLocationProviderClient be integrated into the existing repository architecture to capture a single location without continuous background tracking?
+
+**AI Response:**
+
+The AI provided a location repository interface and a fused location implementation using a single location request, coroutine cancellation and a 10-second timeout.
+
+**Why It Worked:**
+
+Separating location acquisition from the UI maintained the existing application architecture and allowed location failures to be handled independently.
+
+**How I Verified It:**
+
+I injected simulated coordinates into the Android emulator using ADB and confirmed that the application displayed the expected latitude, longitude and reported accuracy.
+
+---
+
+## Entry 20 — Runtime Location Permissions
+
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How should Android runtime location permissions be handled so that denying permission does not prevent users from recording sightings?
+
+**AI Response:**
+
+The AI implemented fine and coarse location permission checks using the Activity Result API, alongside permission error messages and shortcuts to Android settings.
+
+**Why It Worked:**
+
+Location remained optional, allowing users to record sightings without granting access to their position.
+
+**How I Verified It:**
+
+I denied location permission through Android settings and confirmed that the application displayed an appropriate error while still allowing sightings to be saved. Approximate location acquisition was attempted but timed out on the emulator.
+
+---
+
+## Entry 21 — GPS Coordinate Persistence
+
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How can captured coordinates be integrated into the existing sighting form and Room database without changing the database schema?
+
+**AI Response:**
+
+The AI updated the sighting ViewModel and form to store captured coordinates using the existing nullable latitude and longitude fields. It also implemented location removal and prevented saving while location acquisition was in progress.
+
+**Why It Worked:**
+
+The existing database schema already supported optional coordinates, so no database migration was necessary.
+
+**How I Verified It:**
+
+I saved a sighting containing coordinates, verified its appearance under the With location filter, reopened it for editing and removed its coordinates. I confirmed that the updated sighting no longer appeared under the location filter.
+
+---
+
+## Entry 22 — Location Error Handling and Testing
+
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How can location permission failures, disabled location services and acquisition timeouts be handled and tested without interrupting the sighting workflow?
+
+**AI Response:**
+
+The AI implemented separate location result states, user-facing error messages and eight automated tests covering permission decisions, error mapping and coordinate validation.
+
+**Why It Worked:**
+
+Explicit result states allowed the application to respond appropriately to different location failures while preserving the user's ability to save sightings.
+
+**How I Verified It:**
+
+The Gradle build and automated test task completed successfully. I manually verified permission denial, disabled location services, timeout handling and offline saving. Manual cancellation remains to be tested.
+
+---
+
+## Entry 23 — Coroutine Cancellation API Warning
+
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How can the ExperimentalCoroutinesApi warning produced by the location request's await function be resolved?
+
+**AI Response:**
+
+The AI recommended explicitly opting into ExperimentalCoroutinesApi using the Kotlin OptIn annotation on the location acquisition function.
+
+**Why It Worked:**
+
+The annotation explicitly acknowledges the experimental coroutine API used to connect location requests with cancellation tokens.
+
+**How I Verified It:**
+
+I added the annotation, installed the updated application and successfully captured simulated GPS coordinates on the Android emulator.
+
+---
