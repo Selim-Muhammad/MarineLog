@@ -19,6 +19,7 @@ import com.selim.marinelog.ui.species.SpeciesExplorerScreen
 @Composable
 fun MarineLogNavHost(
     navController: NavHostController,
+    onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -52,13 +53,23 @@ fun MarineLogNavHost(
         }
 
         composable<AddEditSightingRoute> { entry ->
-            val route = entry.toRoute<AddEditSightingRoute>()
-
             AddEditSightingScreen(
-                sightingId = route.sightingId,
-                prefilledSpeciesName = route.speciesName,
                 onClose = {
                     navController.popBackStackIfResumed(entry)
+                },
+                onSaved = { message ->
+                    if (navController.currentBackStackEntry == entry &&
+                        navController.popBackStack()
+                    ) {
+                        onShowMessage(message)
+                    }
+                },
+                onNotFound = { message ->
+                    if (navController.currentBackStackEntry == entry &&
+                        navController.popBackStack()
+                    ) {
+                        onShowMessage(message)
+                    }
                 },
             )
         }
@@ -110,8 +121,10 @@ fun NavHostController.navigateToTopLevel(
 
 private fun NavHostController.popBackStackIfResumed(
     entry: NavBackStackEntry
-) {
-    if (entry.lifecycle.currentState == Lifecycle.State.RESUMED) {
-        popBackStack()
+): Boolean {
+    if (entry.lifecycle.currentState != Lifecycle.State.RESUMED) {
+        return false
     }
+
+    return popBackStack()
 }

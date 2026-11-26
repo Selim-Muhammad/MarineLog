@@ -141,4 +141,5 @@
     <string name="dialog_discard_message">Your unsaved changes to this sighting will be lost.</string>
     <string name="action_discard">Discard</string>
     <string name="action_keep_editing">Keep editing</string>
+    <string name="error_load_failed">Could not load the sighting. Please try again.</string>
 </resources>
