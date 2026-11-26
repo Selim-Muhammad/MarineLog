@@ -35,6 +35,8 @@
     <string name="delete">Delete</string>
     <string name="undo">Undo</string>
     <string name="retry">Retry</string>
+    <string name="action_next">Next</string>
+    <string name="action_ok">OK</string>
 
     <!-- Settings -->
     <string name="language">Language</string>
@@ -57,6 +59,9 @@
     <!-- Accessibility -->
     <string name="cd_close">Close</string>
     <string name="cd_back">Navigate back</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_choose_date_time">Choose observed date and time</string>
+    <string name="cd_delete_sighting">Delete sighting of %1$s</string>
 
     <!-- Temporary placeholders -->
     <string name="placeholder_label">Planned – not implemented yet</string>
@@ -81,4 +86,59 @@
     <string name="route_info_mode_edit">Mode: Edit sighting #%1$d</string>
     <string name="route_info_species">Pre-filled species: %1$s</string>
     <string name="route_info_aphia">AphiaID: %1$d</string>
+
+    <!-- Sightings Journal -->
+    <string name="search_journal_hint">Search species or notes</string>
+    <string name="filter_all">All</string>
+    <string name="filter_this_month">This month</string>
+    <string name="filter_with_location">With location</string>
+
+    <plurals name="journal_count">
+        <item quantity="one">%d sighting · newest first</item>
+        <item quantity="other">%d sightings · newest first</item>
+    </plurals>
+
+    <string name="journal_empty_message">Tap + to record your first marine wildlife sighting.</string>
+    <string name="journal_no_results">No sightings match your search or filter.</string>
+    <string name="location_none">No location</string>
+    <string name="coordinates_format">%1$.5f, %2$.5f</string>
+
+    <!-- Delete and Undo -->
+    <string name="dialog_delete_title">Delete this sighting?</string>
+    <string name="dialog_delete_message">%1$s (%2$s) will be removed from your journal.</string>
+    <string name="msg_sighting_deleted">Sighting of %1$s deleted</string>
+    <string name="error_delete_failed">Could not delete the sighting. Please try again.</string>
+    <string name="error_restore_failed">Could not restore the sighting.</string>
+
+    <!-- Add / Edit Sighting form -->
+    <string name="field_species_required">Species name *</string>
+    <string name="helper_species">Required · 2–80 characters</string>
+    <string name="field_observed_at_required">Observed date &amp; time *</string>
+    <string name="helper_observed_at">Cannot be in the future</string>
+    <string name="field_notes">Notes (optional)</string>
+    <string name="char_counter">%1$d/%2$d</string>
+    <string name="section_location">Location (optional)</string>
+    <string name="location_none_placeholder">No location added. One-tap current-location capture will be added in a later milestone.</string>
+    <string name="action_remove_location">Remove location</string>
+
+    <!-- Validation messages -->
+    <string name="error_species_blank">Enter a species name</string>
+    <string name="error_species_too_short">Species name must be at least 2 characters</string>
+    <string name="error_species_too_long">Species name must be 80 characters or fewer</string>
+    <string name="error_observed_in_future">The observed date and time cannot be in the future</string>
+    <string name="error_notes_too_long">Notes must be 500 characters or fewer</string>
+    <string name="error_location_incomplete">Latitude and longitude must both be set or both be empty</string>
+    <string name="error_location_out_of_range">The coordinates are out of range</string>
+
+    <!-- Form results -->
+    <string name="msg_sighting_saved">Sighting saved</string>
+    <string name="msg_changes_saved">Changes saved</string>
+    <string name="msg_sighting_not_found">Sighting not found. It may have been deleted.</string>
+    <string name="error_save_failed">Could not save the sighting. Your input has been kept – please try again.</string>
+
+    <!-- Unsaved changes -->
+    <string name="dialog_discard_title">Discard changes?</string>
+    <string name="dialog_discard_message">Your unsaved changes to this sighting will be lost.</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
 </resources>
