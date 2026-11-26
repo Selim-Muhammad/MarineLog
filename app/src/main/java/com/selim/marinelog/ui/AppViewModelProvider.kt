@@ -27,6 +27,8 @@ object AppViewModelProvider {
                 savedStateHandle = createSavedStateHandle(),
                 repository = marineLogApplication()
                     .container.sightingRepository,
+                locationRepository = marineLogApplication()
+                    .container.locationRepository,
             )
         }
 

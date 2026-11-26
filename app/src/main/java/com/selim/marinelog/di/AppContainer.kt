@@ -3,6 +3,8 @@ package com.selim.marinelog.di
 import android.content.Context
 import androidx.room.Room
 import com.selim.marinelog.data.local.MarineLogDatabase
+import com.selim.marinelog.data.location.FusedLocationRepository
+import com.selim.marinelog.data.location.LocationRepository
 import com.selim.marinelog.data.remote.WormsApi
 import com.selim.marinelog.data.remote.WormsJson
 import com.selim.marinelog.data.repository.SightingRepository
@@ -61,6 +63,10 @@ class AppContainer(context: Context) {
 
     val speciesRepository: SpeciesRepository by lazy {
         SpeciesRepository(wormsApi)
+    }
+
+    val locationRepository: LocationRepository by lazy {
+        FusedLocationRepository(appContext)
     }
 
     private companion object {

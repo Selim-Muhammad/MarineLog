@@ -8,10 +8,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.selim.marinelog.data.location.LocationRepository
+import com.selim.marinelog.data.location.LocationResult
 import com.selim.marinelog.data.repository.SightingRepository
 import com.selim.marinelog.model.Sighting
 import com.selim.marinelog.ui.navigation.AddEditSightingRoute
 import com.selim.marinelog.ui.navigation.NEW_SIGHTING_ID
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -28,6 +31,37 @@ data class SightingForm(
     val longitude: Double?,
 )
 
+data class LocationCaptureState(
+    val isLocating: Boolean = false,
+    val error: LocationCaptureError? = null,
+    val accuracyMeters: Float? = null,
+    val isApproximate: Boolean = false,
+)
+
+enum class LocationCaptureError {
+    PERMISSION_DENIED,
+    SERVICES_DISABLED,
+    UNAVAILABLE,
+    TIMEOUT
+}
+
+fun LocationResult.toCaptureError(): LocationCaptureError? =
+    when (this) {
+        is LocationResult.Success -> null
+
+        LocationResult.PermissionMissing ->
+            LocationCaptureError.PERMISSION_DENIED
+
+        LocationResult.ServicesDisabled ->
+            LocationCaptureError.SERVICES_DISABLED
+
+        LocationResult.Unavailable ->
+            LocationCaptureError.UNAVAILABLE
+
+        LocationResult.Timeout ->
+            LocationCaptureError.TIMEOUT
+    }
+
 data class AddEditUiState(
     val isEditMode: Boolean,
     val isLoading: Boolean,
@@ -36,6 +70,7 @@ data class AddEditUiState(
     val validation: SightingValidationResult =
         SightingValidationResult.VALID,
     val hasUnsavedChanges: Boolean = false,
+    val location: LocationCaptureState = LocationCaptureState(),
 )
 
 sealed interface AddEditEvent {
@@ -51,6 +86,7 @@ sealed interface AddEditEvent {
 class AddEditSightingViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: SightingRepository,
+    private val locationRepository: LocationRepository,
     private val clock: Clock = Clock.systemDefaultZone(),
 ) : ViewModel() {
 
@@ -84,6 +120,8 @@ class AddEditSightingViewModel(
 
     val events: Flow<AddEditEvent> =
         _events.receiveAsFlow()
+
+    private var locationJob: Job? = null
 
     init {
         if (isEditMode) {
@@ -173,7 +211,93 @@ class AddEditSightingViewModel(
         }
     }
 
+    fun onCaptureLocation() {
+        val state = uiState
+
+        if (
+            state.isLoading ||
+            state.isSaving ||
+            state.location.isLocating
+        ) {
+            return
+        }
+
+        uiState = state.copy(
+            location = state.location.copy(
+                isLocating = true,
+                error = null
+            )
+        )
+
+        locationJob = viewModelScope.launch {
+            val result = locationRepository.getCurrentLocation()
+
+            if (result is LocationResult.Success) {
+                uiState = uiState.copy(
+                    location = LocationCaptureState(
+                        accuracyMeters = result.accuracyMeters,
+                        isApproximate = result.isApproximate,
+                    )
+                )
+
+                updateForm(
+                    {
+                        it.copy(
+                            latitude = result.latitude,
+                            longitude = result.longitude
+                        )
+                    }
+                ) {
+                    it.copy(locationError = null)
+                }
+            } else {
+                uiState = uiState.copy(
+                    location = uiState.location.copy(
+                        isLocating = false,
+                        error = result.toCaptureError()
+                    )
+                )
+            }
+        }
+    }
+
+    fun onCancelLocation() {
+        locationJob?.cancel()
+        locationJob = null
+
+        uiState = uiState.copy(
+            location = uiState.location.copy(
+                isLocating = false
+            )
+        )
+    }
+
+    fun onLocationPermissionDenied() {
+        if (
+            uiState.isLoading ||
+            uiState.isSaving ||
+            uiState.location.isLocating
+        ) {
+            return
+        }
+
+        uiState = uiState.copy(
+            location = uiState.location.copy(
+                isLocating = false,
+                error = LocationCaptureError.PERMISSION_DENIED
+            )
+        )
+    }
+
     fun onRemoveLocation() {
+        if (
+            uiState.isLoading ||
+            uiState.isSaving ||
+            uiState.location.isLocating
+        ) {
+            return
+        }
+
         updateForm(
             {
                 it.copy(
@@ -184,12 +308,17 @@ class AddEditSightingViewModel(
         ) {
             it.copy(locationError = null)
         }
+
+        uiState = uiState.copy(
+            location = LocationCaptureState()
+        )
     }
 
     fun save() {
         val state = uiState
 
         if (state.isLoading || state.isSaving) return
+        if (state.location.isLocating) return
         if (isEditMode && existing == null) return
 
         val now = clock.millis()

@@ -1,48 +1,21 @@
 package com.selim.marinelog.ui.sighting
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SelectableDates
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimeInput
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberTimePickerState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -50,16 +23,23 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.selim.marinelog.R
+import com.selim.marinelog.data.location.LocationAccess
+import com.selim.marinelog.data.location.LocationPermissions
+import com.selim.marinelog.data.location.currentLocationAccess
 import com.selim.marinelog.ui.AppViewModelProvider
 import com.selim.marinelog.ui.components.rememberObservedAtFormatter
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,6 +53,7 @@ fun AddEditSightingScreen(
     ),
 ) {
     val uiState = viewModel.uiState
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val speciesFocus = remember { FocusRequester() }
     val notesFocus = remember { FocusRequester() }
@@ -125,8 +106,50 @@ fun AddEditSightingScreen(
         }
     }
 
+    val locationPermissionLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestMultiplePermissions()
+        ) { results ->
+            if (LocationPermissions.isAnyGranted(results)) {
+                viewModel.onCaptureLocation()
+            } else {
+                viewModel.onLocationPermissionDenied()
+            }
+        }
+
+    val requestCurrentLocation: () -> Unit = {
+        if (context.currentLocationAccess() == LocationAccess.NONE) {
+            locationPermissionLauncher.launch(
+                LocationPermissions.ALL
+            )
+        } else {
+            viewModel.onCaptureLocation()
+        }
+    }
+
+    val openAppSettings: () -> Unit = {
+        context.startActivitySafely(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts(
+                    "package",
+                    context.packageName,
+                    null
+                )
+            )
+        )
+    }
+
+    val openLocationSettings: () -> Unit = {
+        context.startActivitySafely(
+            Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+        )
+    }
+
     val requestClose: () -> Unit = {
         if (!uiState.isSaving) {
+            viewModel.onCancelLocation()
+
             if (uiState.hasUnsavedChanges) {
                 showDiscardDialog = true
             } else {
@@ -136,10 +159,16 @@ fun AddEditSightingScreen(
     }
 
     BackHandler(
-        enabled = uiState.hasUnsavedChanges || uiState.isSaving
+        enabled = uiState.hasUnsavedChanges ||
+                uiState.isSaving ||
+                uiState.location.isLocating
     ) {
         requestClose()
     }
+
+    val canSave = !uiState.isLoading &&
+            !uiState.isSaving &&
+            !uiState.location.isLocating
 
     Scaffold(
         modifier = modifier,
@@ -165,17 +194,19 @@ fun AddEditSightingScreen(
                         enabled = !uiState.isSaving,
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_close),
-                            contentDescription =
-                                stringResource(R.string.cd_close),
+                            painter = painterResource(
+                                R.drawable.ic_close
+                            ),
+                            contentDescription = stringResource(
+                                R.string.cd_close
+                            ),
                         )
                     }
                 },
                 actions = {
                     TextButton(
                         onClick = viewModel::save,
-                        enabled = !uiState.isLoading &&
-                                !uiState.isSaving,
+                        enabled = canSave,
                     ) {
                         Text(stringResource(R.string.save))
                     }
@@ -195,12 +226,17 @@ fun AddEditSightingScreen(
         } else {
             SightingFormContent(
                 uiState = uiState,
+                canSave = canSave,
                 speciesFocus = speciesFocus,
                 notesFocus = notesFocus,
                 onSpeciesChange = viewModel::onSpeciesNameChange,
                 onNotesChange = viewModel::onNotesChange,
                 onPickDateTime = { showDatePicker = true },
+                onUseCurrentLocation = requestCurrentLocation,
+                onCancelLocation = viewModel::onCancelLocation,
                 onRemoveLocation = viewModel::onRemoveLocation,
+                onOpenAppSettings = openAppSettings,
+                onOpenLocationSettings = openLocationSettings,
                 onSave = viewModel::save,
                 modifier = Modifier.padding(innerPadding),
             )
@@ -213,27 +249,42 @@ fun AddEditSightingScreen(
                 showDiscardDialog = false
             },
             title = {
-                Text(stringResource(R.string.dialog_discard_title))
+                Text(
+                    stringResource(
+                        R.string.dialog_discard_title
+                    )
+                )
             },
             text = {
-                Text(stringResource(R.string.dialog_discard_message))
+                Text(
+                    stringResource(
+                        R.string.dialog_discard_message
+                    )
+                )
             },
             confirmButton = {
                 TextButton(
                     onClick = {
                         showDiscardDialog = false
+                        viewModel.onCancelLocation()
                         onClose()
                     }
                 ) {
-                    Text(stringResource(R.string.action_discard))
+                    Text(
+                        stringResource(R.string.action_discard)
+                    )
                 }
             },
             dismissButton = {
                 TextButton(
-                    onClick = { showDiscardDialog = false }
+                    onClick = {
+                        showDiscardDialog = false
+                    }
                 ) {
                     Text(
-                        stringResource(R.string.action_keep_editing)
+                        stringResource(
+                            R.string.action_keep_editing
+                        )
                     )
                 }
             },
@@ -274,12 +325,17 @@ fun AddEditSightingScreen(
 @Composable
 private fun SightingFormContent(
     uiState: AddEditUiState,
+    canSave: Boolean,
     speciesFocus: FocusRequester,
     notesFocus: FocusRequester,
     onSpeciesChange: (String) -> Unit,
     onNotesChange: (String) -> Unit,
     onPickDateTime: () -> Unit,
+    onUseCurrentLocation: () -> Unit,
+    onCancelLocation: () -> Unit,
     onRemoveLocation: () -> Unit,
+    onOpenAppSettings: () -> Unit,
+    onOpenLocationSettings: () -> Unit,
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -305,7 +361,11 @@ private fun SightingFormContent(
             onValueChange = onSpeciesChange,
             enabled = !uiState.isSaving,
             label = {
-                Text(stringResource(R.string.field_species_required))
+                Text(
+                    stringResource(
+                        R.string.field_species_required
+                    )
+                )
             },
             singleLine = true,
             isError = speciesError != null,
@@ -366,7 +426,9 @@ private fun SightingFormContent(
                 Text(
                     dateError?.let {
                         stringResource(it.messageRes())
-                    } ?: stringResource(R.string.helper_observed_at)
+                    } ?: stringResource(
+                        R.string.helper_observed_at
+                    )
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -406,14 +468,20 @@ private fun SightingFormContent(
         LocationSection(
             latitude = form.latitude,
             longitude = form.longitude,
-            errorRes = validation.locationError?.messageRes(),
-            onRemoveLocation = onRemoveLocation,
+            capture = uiState.location,
+            validationErrorRes =
+                validation.locationError?.messageRes(),
             enabled = !uiState.isSaving,
+            onUseCurrentLocation = onUseCurrentLocation,
+            onCancelLocation = onCancelLocation,
+            onRemoveLocation = onRemoveLocation,
+            onOpenAppSettings = onOpenAppSettings,
+            onOpenLocationSettings = onOpenLocationSettings,
         )
 
         Button(
             onClick = onSave,
-            enabled = !uiState.isSaving,
+            enabled = canSave,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp),
@@ -441,10 +509,17 @@ private fun SupportRow(
 private fun LocationSection(
     latitude: Double?,
     longitude: Double?,
-    @StringRes errorRes: Int?,
-    onRemoveLocation: () -> Unit,
+    capture: LocationCaptureState,
+    @StringRes validationErrorRes: Int?,
     enabled: Boolean,
+    onUseCurrentLocation: () -> Unit,
+    onCancelLocation: () -> Unit,
+    onRemoveLocation: () -> Unit,
+    onOpenAppSettings: () -> Unit,
+    onOpenLocationSettings: () -> Unit,
 ) {
+    val hasLocation = latitude != null && longitude != null
+
     OutlinedCard(
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -458,14 +533,20 @@ private fun LocationSection(
             ) {
                 Icon(
                     painter = painterResource(
-                        R.drawable.ic_location_on
+                        if (hasLocation) {
+                            R.drawable.ic_location_on
+                        } else {
+                            R.drawable.ic_location_off
+                        }
                     ),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
 
                 Text(
-                    text = stringResource(R.string.section_location),
+                    text = stringResource(
+                        R.string.section_location
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -481,27 +562,149 @@ private fun LocationSection(
                     style = MaterialTheme.typography.bodyLarge,
                 )
 
-                TextButton(
-                    onClick = onRemoveLocation,
-                    enabled = enabled,
-                ) {
+                capture.accuracyMeters?.let { accuracy ->
                     Text(
-                        stringResource(R.string.action_remove_location)
+                        text = stringResource(
+                            R.string.location_accuracy,
+                            accuracy.roundToInt()
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                if (capture.isApproximate) {
+                    Text(
+                        text = stringResource(
+                            R.string.location_approximate
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             } else {
                 Text(
                     text = stringResource(
-                        R.string.location_none_placeholder
+                        R.string.location_optional_note
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
-            if (errorRes != null) {
+            if (capture.isLocating) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.semantics {
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                    )
+
+                    Spacer(Modifier.width(12.dp))
+
+                    Text(
+                        text = stringResource(
+                            R.string.location_locating
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+
+                    TextButton(
+                        onClick = onCancelLocation
+                    ) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            } else {
+                capture.error?.let { error ->
+                    Text(
+                        text = stringResource(error.messageRes()),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.semantics {
+                            liveRegion = LiveRegionMode.Polite
+                        },
+                    )
+
+                    when (error) {
+                        LocationCaptureError.PERMISSION_DENIED ->
+                            TextButton(
+                                onClick = onOpenAppSettings,
+                                enabled = enabled
+                            ) {
+                                Text(
+                                    stringResource(
+                                        R.string.action_app_settings
+                                    )
+                                )
+                            }
+
+                        LocationCaptureError.SERVICES_DISABLED ->
+                            TextButton(
+                                onClick = onOpenLocationSettings,
+                                enabled = enabled
+                            ) {
+                                Text(
+                                    stringResource(
+                                        R.string.action_location_settings
+                                    )
+                                )
+                            }
+
+                        LocationCaptureError.UNAVAILABLE,
+                        LocationCaptureError.TIMEOUT -> Unit
+                    }
+                }
+
+                OutlinedButton(
+                    onClick = onUseCurrentLocation,
+                    enabled = enabled,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        painter = painterResource(
+                            R.drawable.ic_my_location
+                        ),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+
+                    Spacer(Modifier.width(8.dp))
+
+                    Text(
+                        stringResource(
+                            if (hasLocation) {
+                                R.string.action_update_location
+                            } else {
+                                R.string.action_use_current_location
+                            }
+                        )
+                    )
+                }
+
+                if (hasLocation) {
+                    TextButton(
+                        onClick = onRemoveLocation,
+                        enabled = enabled,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            stringResource(
+                                R.string.action_remove_location
+                            )
+                        )
+                    }
+                }
+            }
+
+            if (validationErrorRes != null) {
                 Text(
-                    text = stringResource(errorRes),
+                    text = stringResource(validationErrorRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -607,6 +810,16 @@ private fun ObservedTimeDialog(
     )
 }
 
+private fun android.content.Context.startActivitySafely(
+    intent: Intent
+) {
+    try {
+        startActivity(intent)
+    } catch (e: ActivityNotFoundException) {
+        // The requested settings screen is unavailable.
+    }
+}
+
 @StringRes
 private fun SpeciesNameError.messageRes(): Int = when (this) {
     SpeciesNameError.BLANK ->
@@ -638,4 +851,19 @@ private fun LocationError.messageRes(): Int = when (this) {
 
     LocationError.OUT_OF_RANGE ->
         R.string.error_location_out_of_range
+}
+
+@StringRes
+private fun LocationCaptureError.messageRes(): Int = when (this) {
+    LocationCaptureError.PERMISSION_DENIED ->
+        R.string.location_error_permission
+
+    LocationCaptureError.SERVICES_DISABLED ->
+        R.string.location_error_disabled
+
+    LocationCaptureError.UNAVAILABLE ->
+        R.string.location_error_unavailable
+
+    LocationCaptureError.TIMEOUT ->
+        R.string.location_error_timeout
 }
