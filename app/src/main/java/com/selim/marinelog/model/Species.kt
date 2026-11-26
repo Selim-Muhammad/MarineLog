@@ -20,6 +20,7 @@ data class SpeciesDetail(
     val group: SpeciesGroup,
     val habitat: Habitat,
     val classification: List<TaxonRank>,
+    val classificationIsPartial: Boolean = false,
 )
 
 data class Habitat(

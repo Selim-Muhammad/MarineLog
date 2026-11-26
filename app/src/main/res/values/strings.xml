@@ -142,4 +142,57 @@
     <string name="action_discard">Discard</string>
     <string name="action_keep_editing">Keep editing</string>
     <string name="error_load_failed">Could not load the sighting. Please try again.</string>
+
+    <!-- Species Explorer -->
+    <string name="explorer_search_hint">Search by common name, e.g. dolphin</string>
+    <string name="explorer_idle_title">Discover marine species</string>
+    <string name="explorer_idle_message">Search the World Register of Marine Species by common name – for example dolphin, octopus or basking shark.</string>
+    <string name="explorer_loading">Searching WoRMS…</string>
+    <string name="explorer_empty">No marine species found for “%1$s”. Check the spelling or try a broader name.</string>
+    <string name="explorer_result_count">Showing %1$d of %2$d marine taxa · source: WoRMS</string>
+    <string name="explorer_page_limit">Results are based on the first 50 WoRMS matches.</string>
+    <string name="chip_with_count">%1$s (%2$d)</string>
+
+    <!-- Species groups -->
+    <string name="group_all">All</string>
+    <string name="group_mammals">Mammals</string>
+    <string name="group_fish">Fish</string>
+    <string name="group_sharks_rays">Sharks &amp; rays</string>
+    <string name="group_reptiles">Reptiles</string>
+    <string name="group_birds">Birds</string>
+    <string name="group_molluscs">Molluscs</string>
+    <string name="group_cnidarians">Jellyfish &amp; corals</string>
+    <string name="group_arthropods">Arthropods</string>
+    <string name="group_other">Other</string>
+
+    <!-- Network errors -->
+    <string name="error_offline_title">No connection</string>
+    <string name="error_offline_message">MarineLog could not reach the species service. Your sightings journal still works offline.</string>
+    <string name="error_timeout_title">Request timed out</string>
+    <string name="error_timeout_message">The species service did not respond within 10 seconds.</string>
+    <string name="error_server_title">Species service error</string>
+    <string name="error_server_message">The species service returned an error (HTTP %1$d). Please try again later.</string>
+    <string name="error_malformed_title">Unexpected data</string>
+    <string name="error_malformed_message">The species service sent data that MarineLog could not read.</string>
+    <string name="error_not_found_title">Species not found</string>
+    <string name="error_not_found_message">This species could not be found in WoRMS.</string>
+
+    <!-- Species Details -->
+    <string name="detail_loading">Loading species details…</string>
+    <string name="detail_aphia_id">AphiaID %1$d</string>
+    <string name="detail_classification">Classification</string>
+    <string name="detail_show_full">Show full classification (%1$d ranks)</string>
+    <string name="detail_show_main">Show main ranks only</string>
+    <string name="detail_partial_classification">Full classification is unavailable. Showing available taxonomy information.</string>
+    <string name="detail_habitat">Habitat</string>
+    <string name="habitat_marine">Marine</string>
+    <string name="habitat_brackish">Brackish</string>
+    <string name="habitat_freshwater">Freshwater</string>
+    <string name="habitat_terrestrial">Terrestrial</string>
+    <string name="habitat_yes">Yes</string>
+    <string name="habitat_no">No</string>
+    <string name="habitat_unknown">Unknown</string>
+    <string name="detail_log_sighting">Log a sighting of this species</string>
+    <string name="detail_attribution">Species data: World Register of Marine Species (marinespecies.org)</string>
+    <string name="cd_search">Search</string>
 </resources>

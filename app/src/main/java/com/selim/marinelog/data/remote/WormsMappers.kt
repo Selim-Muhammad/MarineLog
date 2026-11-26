@@ -61,6 +61,7 @@ fun AphiaRecordDto.toDetailOrNull(
         classification = classification
             ?.takeIf { it.isNotEmpty() }
             ?: fallbackClassification(),
+            classificationIsPartial = classification.isNullOrEmpty(),
     )
 }
 

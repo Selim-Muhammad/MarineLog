@@ -8,7 +8,6 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.toRoute
 import com.selim.marinelog.ui.dashboard.DashboardScreen
 import com.selim.marinelog.ui.journal.JournalScreen
 import com.selim.marinelog.ui.settings.SettingsScreen
@@ -58,14 +57,16 @@ fun MarineLogNavHost(
                     navController.popBackStackIfResumed(entry)
                 },
                 onSaved = { message ->
-                    if (navController.currentBackStackEntry == entry &&
+                    if (
+                        navController.currentBackStackEntry == entry &&
                         navController.popBackStack()
                     ) {
                         onShowMessage(message)
                     }
                 },
                 onNotFound = { message ->
-                    if (navController.currentBackStackEntry == entry &&
+                    if (
+                        navController.currentBackStackEntry == entry &&
                         navController.popBackStack()
                     ) {
                         onShowMessage(message)
@@ -85,10 +86,7 @@ fun MarineLogNavHost(
         }
 
         composable<SpeciesDetailRoute> { entry ->
-            val route = entry.toRoute<SpeciesDetailRoute>()
-
             SpeciesDetailScreen(
-                aphiaId = route.aphiaId,
                 onBack = {
                     navController.popBackStackIfResumed(entry)
                 },
