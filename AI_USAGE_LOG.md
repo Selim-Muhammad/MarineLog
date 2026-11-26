@@ -234,3 +234,130 @@ Tested the application in both light and dark modes.
 Captured screenshots during testing and confirmed that all tests passed.
 
 ---
+
+## Entry 9 — Room Search and Filtering
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How can I construct a Room DAO query that searches both species names and notes, supports filtering by observation date and location availability, and returns sightings in descending date order?
+
+**AI Response:**
+
+Suggested using a parameterised SQL query with LIKE conditions, an observation timestamp threshold and nullable coordinate checks. Recommended returning a Kotlin Flow to observe database changes.
+
+**Why It Worked:**
+
+The query combines multiple filtering conditions without requiring separate queries for each filter. Flow allows the Journal to update automatically when stored sightings change.
+
+**How I Verified It:**
+
+Created three sightings with different observation dates and successfully tested species searches, notes searches, chronological ordering and both Journal filters.
+
+---
+
+## Entry 10 — Validation Boundary Testing
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+What boundary conditions should I test for species names restricted to 2–80 characters, notes restricted to 500 characters, observation timestamps and optional geographic coordinates?
+
+**AI Response:**
+
+Suggested testing blank names, minimum and maximum character limits, future timestamps, incomplete coordinates and coordinates outside valid geographic ranges.
+
+Provided eight automated unit tests covering these validation rules.
+
+**Why It Worked:**
+
+Boundary testing verifies that values immediately inside and outside permitted limits are handled correctly.
+
+Separating validation from Compose allows these conditions to be tested independently.
+
+**How I Verified It:**
+
+Executed all eight automated unit tests successfully.
+
+Manually confirmed that empty names, single-character names and future observation times were rejected.
+
+---
+
+## Entry 11 — Preventing Incorrect Undo Operations
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+Could storing the most recently deleted sighting in a single variable cause problems if multiple sightings are deleted while Snackbar notifications are queued? How can the Undo action reference the correct record?
+
+**AI Response:**
+
+Identified that a shared last-deleted variable could be overwritten by subsequent deletions.
+
+Suggested including the deleted Sighting object directly in each deletion event and passing that object to the Undo function.
+
+**Why It Worked:**
+
+Each Snackbar action is associated with its corresponding deleted record rather than depending on mutable shared state.
+
+The repository can restore the original entity instead of constructing an unrelated sighting.
+
+**How I Verified It:**
+
+Deleted a sighting through the Journal and selected Undo.
+
+Confirmed that the deleted sighting reappeared with its displayed information intact.
+
+---
+
+## Entry 12 — Navigation After Database Operations
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+How can I display a successful save notification after navigating away from the Add/Edit Sighting screen without losing the Snackbar when the screen leaves composition?
+
+**AI Response:**
+
+Suggested placing a SnackbarHostState in the application-level Scaffold and passing a message callback through the navigation host.
+
+Recommended checking that the originating screen remains the current navigation destination before popping the back stack.
+
+**Why It Worked:**
+
+The application-level Snackbar remains available after the Add/Edit screen closes.
+
+Checking the current destination helps prevent unintended navigation when processing database operation results.
+
+**How I Verified It:**
+
+Created and edited sightings on the Android emulator and confirmed that the application returned to the Journal after saving.
+
+Verified that the updated records appeared automatically.
+
+---
+
+## Entry 13 — Android Emulator Deployment Issue
+**Date:** 26/11/2026
+
+**Prompt / Request:**
+
+My Gradle build succeeds, but Android Studio reports that Pixel 8 is already running while Logcat shows no connected devices. After restarting the emulator, MarineLog still displays the previous placeholder interface. How can I install the latest compiled APK?
+
+**AI Response:**
+
+Suggested terminating the stuck emulator process, performing a cold boot and executing `.\gradlew.bat :app:installDebug` to install the latest APK directly.
+
+**Why It Worked:**
+
+The assembleDebug task compiles the application but does not install it.
+
+The installDebug task deploys the compiled APK to the connected emulator.
+
+**How I Verified It:**
+
+Received `BUILD SUCCESSFUL` and confirmation that the APK was installed on one device.
+
+Opened MarineLog and confirmed that the functional sighting form replaced the previous placeholder interface.
+
+---
