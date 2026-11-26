@@ -361,3 +361,149 @@ Received `BUILD SUCCESSFUL` and confirmation that the APK was installed on one d
 Opened MarineLog and confirmed that the functional sighting form replaced the previous placeholder interface.
 
 ---
+
+## Entry 14 — WoRMS API Integration
+Date: 26/11/2026
+
+**Prompt / Request:**
+
+How can I integrate the WoRMS REST API using Retrofit and Kotlin
+serialization, while handling nullable JSON fields, nested taxonomy
+data and network failures?
+
+**AI Response:**
+
+The AI response was to create a Retrofit interface, serializable
+DTOs, domain models and a species repository with a 10-second
+network timeout and structured error handling.
+
+**Why It Worked:**
+
+Separating the network layer from the UI allows API responses
+to be processed independently and prevents network failures
+from affecting the local sightings database.
+
+**How I Verified It:**
+
+I checked the three API endpoints in a browser, ran automated
+JSON parsing and repository tests, and successfully retrieved
+live species data through the Android emulator.
+
+---
+
+## Entry 15 — Marine Species Filtering
+Date: 26/11/2026
+
+**Prompt / Request:**
+
+How can I filter WoRMS results to retain marine organisms,
+exclude extinct species, resolve synonyms and categorise
+results using their taxonomic class and phylum?
+
+**AI Response:**
+
+The AI response was to implement mapping functions that filter
+marine records, exclude confirmed extinct organisms, resolve
+accepted scientific names where available and remove duplicate
+AphiaIDs. A SpeciesGroup enum categorises the results.
+
+**Why It Worked:**
+
+The mapping functions separate raw API responses from the
+application's domain models and provide consistent categories
+for local filtering without additional network requests.
+
+**How I Verified It:**
+
+I ran automated mapper and species-group tests. I also searched
+for octopus in the emulator and verified that the Molluscs,
+Jellyfish and corals, and All filters updated the displayed
+results correctly.
+
+---
+
+## Entry 16 — API Error Handling and Retry
+Date: 26/11/2026
+
+**Prompt / Request:**
+
+How should the Species Explorer handle empty responses,
+HTTP errors, connection failures, timeouts and malformed
+JSON without crashing the application?
+
+**AI Response:**
+
+The AI response was to implement structured API results,
+separate loading, empty, success and error UI states,
+and a retry function that repeats the previous search.
+
+**Why It Worked:**
+
+Explicit UI states allow the application to display appropriate
+feedback for each outcome while keeping the local sightings
+journal independent of the network connection.
+
+**How I Verified It:**
+
+I ran automated repository tests covering different API
+responses and failures. I also tested an unsuccessful search,
+disabled internet connectivity, restored the connection and
+verified that Retry retrieved results successfully.
+
+---
+
+## Entry 17 — Species Details and Sighting Prefill
+Date: 26/11/2026
+
+**Prompt / Request:**
+
+How can I pass an AphiaID through type-safe navigation,
+retrieve species details and classification, and prefill
+the existing sighting form with the selected species name?
+
+**AI Response:**
+
+The AI response was to retrieve the AphiaID through the
+ViewModel's SavedStateHandle, request the species record
+and classification concurrently, and pass the scientific
+name into the AddEditSightingRoute.
+
+**Why It Worked:**
+
+This reuses the existing navigation and Room CRUD architecture
+without duplicating the sighting form or database logic.
+
+**How I Verified It:**
+
+I opened Abdopus horridus from the search results, verified
+its classification and habitat information, expanded the
+full classification and opened the prefilled sighting form.
+I saved the sighting and confirmed it appeared in the journal.
+
+---
+
+## Entry 18 — Missing Accessibility String Resource
+Date: 26/11/2026
+
+**Prompt / Request:**
+
+Why does SpeciesExplorerScreen.kt fail to compile with
+an unresolved reference to R.string.cd_search?
+
+**AI Response:**
+
+The AI response was to add the missing cd_search string
+resource to strings.xml.
+
+**Why It Worked:**
+
+The search button referenced an accessibility description
+that had not been defined in the application's resources.
+
+**How I Verified It:**
+
+I rebuilt the application and ran the automated unit tests.
+Both completed successfully. I then installed the updated
+APK and completed all 13 manual functional tests.
+
+---
