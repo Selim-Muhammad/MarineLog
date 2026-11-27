@@ -817,3 +817,91 @@ Testing the localisation helpers independently allows language mapping, resource
 I executed `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` and received BUILD SUCCESSFUL. I also completed 15 manual localisation checks and four language-switching checks successfully.
 
 ---
+
+## Entry 34 — Dashboard Component Refactoring
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Refactor the Dashboard screen into smaller Jetpack Compose components for the header, statistics cards, monthly chart and recent sightings. Improve floating action button behaviour and prevent it from obstructing content while preserving existing animations and reactive database statistics.
+
+**AI Response:**
+
+The AI response was to extract the Dashboard components into a dedicated components package, introduce shared layout dimensions, implement a collapsible floating action button and improve accessibility semantics.
+
+**Why It Worked:**
+
+Separating presentation components from screen-level state management improved maintainability without changing the underlying database queries or ViewModel logic.
+
+**How I Verified It:**
+
+I successfully built and installed the application, checked the statistics and chart, tested recent sighting navigation, verified FAB behaviour and checked the Arabic layout.
+
+---
+
+## Entry 35 — Sighting Form Component Refactoring
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Separate the Add/Edit Sighting screen into reusable form components, location controls, validation message mappings, date and time pickers, and confirmation dialogs. Preserve existing validation, GPS permission handling and unsaved changes protection.
+
+**AI Response:**
+
+The AI response was to extract five focused Kotlin component files and simplify the main Add/Edit Sighting screen. Accessibility live regions were included for location capture progress, results and errors.
+
+**Why It Worked:**
+
+The separation reduced the complexity of the main screen while retaining existing form state management, validation and location capture functionality.
+
+**How I Verified It:**
+
+I successfully built the application and tested form validation, sighting creation, editing, date and time selection, GPS controls, unsaved changes confirmation and Arabic localisation.
+
+---
+
+## Entry 36 — Species Explorer and Details Refactoring
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Refactor the Species Explorer and Species Details screens into dedicated components for search, group filters, result cards, species information, taxonomy and habitat. Improve accessibility without modifying the WoRMS API integration.
+
+**AI Response:**
+
+The AI response was to create six focused components, introduce wrapping result chips, add accessibility announcements for result counts and merge related taxonomy and habitat information into logical accessibility elements.
+
+**Why It Worked:**
+
+The changes separated UI responsibilities while preserving the existing search, filtering, API state handling and navigation behaviour.
+
+**How I Verified It:**
+
+I successfully built and installed the application, searched for marine species, applied group filters, inspected taxonomy and habitat information, expanded the classification, tested sighting prefill and verified Arabic localisation.
+
+---
+
+## Entry 37 — Journal and Settings Component Refactoring
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Extract the Journal search field, filters, sighting list and deletion confirmation dialog into separate components. Refactor Settings into reusable information cards and language selection controls while preserving Undo and persistent language switching.
+
+**AI Response:**
+
+The AI response was to create six component files across the Journal and Settings packages, introduce consistent FAB clearance, add accessible result count announcements and retain radio-button semantics for language selection.
+
+**Why It Worked:**
+
+The refactoring simplified both screens without changing database operations, deletion restoration or Android's per-app language management.
+
+**How I Verified It:**
+
+I successfully built the application, tested Journal search and filters, verified deletion and Undo, checked FAB clearance, inspected Settings information and confirmed that language selection persisted after restarting the application.
+
+---
