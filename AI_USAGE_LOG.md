@@ -707,3 +707,113 @@ The temporary database isolates the test records from the application's persiste
 I ran the instrumented test suite on the emulator and confirmed successful execution. I also manually tested the empty Dashboard, populated statistics and offline functionality.
 
 ---
+
+## Entry 29 — Android Per-App Language Switching
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Implement persistent English and Arabic language switching using an approach compatible with the existing ComponentActivity architecture and minimum SDK of 33, without introducing unnecessary dependencies.
+
+**AI Response:**
+
+The AI response was to use Android's native LocaleManager API, declare the supported languages in locales_config.xml and implement an AppLanguage helper to manage language selection.
+
+**Why It Worked:**
+
+Android provides native per-app language management from API 33. This allows the application to change its language and layout direction without modifying the existing activity architecture or introducing AppCompat dependencies.
+
+**How I Verified It:**
+
+I switched between English and Arabic, closed and reopened the application, and verified that the selected language persisted. I also created a sighting and confirmed that its species name and notes remained unchanged after switching languages.
+
+---
+
+## Entry 30 — Arabic String Resources and RTL Layout
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Translate the application interface into Arabic using Android string resources while preserving formatting placeholders, scientific names and user-entered content. Ensure that navigation and interface components support right-to-left layouts.
+
+**AI Response:**
+
+The AI response was to create a values-ar resource directory containing Arabic translations, enable RTL support and use bidirectional isolation characters where dynamic text could contain mixed writing directions.
+
+**Why It Worked:**
+
+Android automatically selects the appropriate string resources and layout direction according to the application's configured locale. This avoids maintaining separate implementations of each screen.
+
+**How I Verified It:**
+
+I tested all six application screens in Arabic and confirmed that translated labels, navigation, validation messages and layout direction worked correctly. Screenshots were captured as evidence.
+
+---
+
+## Entry 31 — Settings Screen Implementation
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Replace the placeholder Settings screen with a functional Material 3 interface containing accessible language selection, privacy information and application version details.
+
+**AI Response:**
+
+The AI response was to implement selectable language rows, radio buttons, reusable information cards and scrollable sections for language, privacy and application information. The privacy wording was refined to avoid unsupported claims about data storage and backups.
+
+**Why It Worked:**
+
+The Settings screen integrates with the native language management API while maintaining the existing Material 3 theme. Reusable components and selection semantics provide a consistent and accessible interface.
+
+**How I Verified It:**
+
+I opened Settings in both languages, verified the selected radio button, checked the RTL arrangement and confirmed that switching languages updated the application successfully.
+
+---
+
+## Entry 32 — Localised Dates and Taxonomy
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Localise sighting dates, monthly chart labels, taxonomic ranks and species statuses according to the selected application language without translating scientific names or modifying API data.
+
+**AI Response:**
+
+The AI response was to introduce locale-aware date formatters and a TaxonomyLabels helper that maps known API rank and status values to translated string resources. Unrecognised values retain their original API representation.
+
+**Why It Worked:**
+
+Separating presentation labels from the underlying API data allows the interface to display translated information without changing species identifiers or scientific classifications.
+
+**How I Verified It:**
+
+I inspected the Dashboard, Journal, Add/Edit Sighting and Species Details screens in Arabic. Month names, date formatting, taxonomy labels and species statuses were displayed correctly, while scientific names remained unchanged.
+
+---
+
+## Entry 33 — Automated Localisation Testing
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Create unit tests covering language selection, unsupported locale handling, taxonomy resource mapping and locale-aware date formatting.
+
+**AI Response:**
+
+The AI response was to implement 16 unit tests across AppLanguageTest, TaxonomyLabelsTest and DateTimeFormatTest.
+
+**Why It Worked:**
+
+Testing the localisation helpers independently allows language mapping, resource selection and date formatting behaviour to be checked without requiring an emulator.
+
+**How I Verified It:**
+
+I executed `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` and received BUILD SUCCESSFUL. I also completed 15 manual localisation checks and four language-switching checks successfully.
+
+---
