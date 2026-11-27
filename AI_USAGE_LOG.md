@@ -617,3 +617,93 @@ The annotation explicitly acknowledges the experimental coroutine API used to co
 I added the annotation, installed the updated application and successfully captured simulated GPS coordinates on the Android emulator.
 
 ---
+
+## Entry 24 — Reactive Dashboard Statistics
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+How can I use Room COUNT queries and Kotlin Flow to calculate total sightings and distinct species without introducing another database table?
+
+**AI Response:**
+The AI response was to extend the existing DAO and repository with reactive aggregate queries and combine their results in a Dashboard ViewModel.
+
+**Why It Worked:**
+Room automatically updates the query results when sightings are inserted, edited or deleted, avoiding manually maintained counters.
+
+**How I Verified It:**
+I added three sightings representing two distinct species and confirmed that the Dashboard displayed three sightings and two species. I also tested deletion and Undo.
+
+---
+
+## Entry 25 — Monthly Statistics and Date Boundaries
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+How can I group stored observation timestamps into the last six calendar months while handling empty months, year boundaries and device time zones correctly?
+
+**AI Response:**
+The AI response was to use YearMonth and ZoneId to calculate calendar boundaries, group observation timestamps and populate months with no sightings with zero values.
+
+**Why It Worked:**
+Calendar-based grouping avoids incorrect assumptions about month lengths and ensures observations are assigned according to the device's time zone.
+
+**How I Verified It:**
+Nine unit tests were added for monthly calculations and boundary conditions. I also confirmed that the Dashboard displayed one October sighting and two November sightings.
+
+---
+
+## Entry 26 — Animated Dashboard Components
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+How can I animate numerical statistics and monthly chart bars in Jetpack Compose while keeping them connected to reactive database results?
+
+**AI Response:**
+The AI response was to implement separate statistic and chart composables using animateIntAsState and animateFloatAsState, with animation beginning after the database results become available.
+
+**Why It Worked:**
+The animations respond to state changes without modifying the underlying database values. The current month is highlighted using the coral accent colour.
+
+**How I Verified It:**
+I tested the Dashboard on the emulator, confirmed the animations and checked the chart against known observation dates.
+
+---
+
+## Entry 27 — Recent Sightings and Navigation
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+How can I display only the three most recent sightings and reuse the existing Edit Sighting navigation route when a record is selected?
+
+**AI Response:**
+The AI response was to introduce a limited Room query ordered by observation date and pass the selected sighting ID through the existing type-safe navigation route.
+
+**Why It Worked:**
+This reused the existing editing workflow without duplicating form logic or database operations.
+
+**How I Verified It:**
+I checked the ordering of recent sightings, opened a record for editing from the Dashboard and verified that the See all button opened the Journal.
+
+---
+
+## Entry 28 — Dashboard Database Testing
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+How can I test the Dashboard's Room aggregate queries without modifying or deleting the application's existing database records?
+
+**AI Response:**
+The AI response was to create instrumented tests using an in-memory Room database to verify empty results, distinct species counts, recent sighting ordering, date boundaries and deletion followed by restoration.
+
+**Why It Worked:**
+The temporary database isolates the test records from the application's persistent database.
+
+**How I Verified It:**
+I ran the instrumented test suite on the emulator and confirmed successful execution. I also manually tested the empty Dashboard, populated statistics and offline functionality.
+
+---
