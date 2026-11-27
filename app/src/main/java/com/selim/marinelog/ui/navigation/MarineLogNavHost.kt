@@ -33,6 +33,16 @@ fun MarineLogNavHost(
                         AddEditSightingRoute()
                     )
                 },
+                onOpenSighting = { id ->
+                    navController.navigate(
+                        AddEditSightingRoute(sightingId = id)
+                    )
+                },
+                onSeeAllSightings = {
+                    navController.navigateToTopLevel(
+                        TopLevelDestination.JOURNAL
+                    )
+                },
             )
         }
 

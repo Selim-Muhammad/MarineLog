@@ -208,4 +208,20 @@
     <string name="location_error_disabled">Location services are turned off. Turn them on, or save this sighting without coordinates.</string>
     <string name="location_error_unavailable">Your location could not be determined right now. Try again, or save without coordinates.</string>
     <string name="location_error_timeout">Getting your location took longer than 10 seconds. Try again, or save without coordinates.</string>
+
+    <!-- Dashboard statistics -->
+    <string name="number_format">%1$d</string>
+    <string name="stat_sightings">Sightings</string>
+    <string name="stat_species">Species</string>
+    <string name="stat_this_month">This month</string>
+    <string name="stat_content_description">%1$s: %2$d</string>
+    <string name="chart_title">Sightings per month</string>
+    <string name="chart_subtitle">Last 6 months · this month highlighted</string>
+    <string name="chart_empty">No sightings in the last 6 months yet.</string>
+    <string name="chart_bar_description">%1$s: %2$d</string>
+    <string name="chart_content_description">Sightings per month. %1$s</string>
+    <string name="recent_title">Recent sightings</string>
+    <string name="action_see_all">See all</string>
+    <string name="recent_empty">No sightings yet. Tap Add Sighting to record your first one.</string>
+    <string name="dashboard_load_failed">Could not load your statistics. Please reopen MarineLog.</string>
 </resources>

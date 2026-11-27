@@ -51,6 +51,21 @@ class SightingRepository(private val dao: SightingDao) {
         dao.insert(sighting.toEntity())
     }
 
+    fun observeSightingCount(): Flow<Int> =
+        dao.observeSightingCount()
+
+    fun observeSpeciesCount(): Flow<Int> =
+        dao.observeSpeciesCount()
+
+    fun observeRecentSightings(limit: Int): Flow<List<Sighting>> =
+        dao.observeRecent(limit).map { rows -> rows.map { it.toSighting() } }
+
+    fun observeObservedAtBetween(
+        fromMillis: Long,
+        untilMillis: Long,
+    ): Flow<List<Long>> =
+        dao.observeObservedAtBetween(fromMillis, untilMillis)
+
     private fun escapeLike(text: String): String =
         text.replace("\\", "\\\\")
             .replace("%", "\\%")

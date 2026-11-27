@@ -39,4 +39,30 @@ interface SightingDao {
 
     @Delete
     suspend fun delete(sighting: SightingEntity): Int
+
+    @Query("SELECT COUNT(*) FROM sightings")
+    fun observeSightingCount(): Flow<Int>
+
+    @Query("SELECT COUNT(DISTINCT LOWER(speciesName)) FROM sightings")
+    fun observeSpeciesCount(): Flow<Int>
+
+    @Query(
+        """
+        SELECT * FROM sightings
+        ORDER BY observedAt DESC, sightingId DESC
+        LIMIT :limit
+        """
+    )
+    fun observeRecent(limit: Int): Flow<List<SightingEntity>>
+
+    @Query(
+        """
+        SELECT observedAt FROM sightings
+        WHERE observedAt >= :fromMillis AND observedAt < :untilMillis
+        """
+    )
+    fun observeObservedAtBetween(
+        fromMillis: Long,
+        untilMillis: Long,
+    ): Flow<List<Long>>
 }

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.selim.marinelog.MarineLogApplication
+import com.selim.marinelog.ui.dashboard.DashboardViewModel
 import com.selim.marinelog.ui.journal.JournalViewModel
 import com.selim.marinelog.ui.sighting.AddEditSightingViewModel
 import com.selim.marinelog.ui.species.SpeciesDetailViewModel
@@ -14,6 +15,13 @@ import com.selim.marinelog.ui.species.SpeciesExplorerViewModel
 object AppViewModelProvider {
 
     val Factory: ViewModelProvider.Factory = viewModelFactory {
+
+        initializer {
+            DashboardViewModel(
+                repository = marineLogApplication()
+                    .container.sightingRepository
+            )
+        }
 
         initializer {
             JournalViewModel(
