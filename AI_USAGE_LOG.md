@@ -905,3 +905,69 @@ The refactoring simplified both screens without changing database operations, de
 I successfully built the application, tested Journal search and filters, verified deletion and Undo, checked FAB clearance, inspected Settings information and confirmed that language selection persisted after restarting the application.
 
 ---
+
+## Entry 38 — Final Automated Unit Testing
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Execute the complete unit test suite and retrieve the exact number of tests, failures, errors and skipped tests from the Gradle XML test reports.
+
+**AI Response:**
+
+The AI response was to provide Gradle commands to rerun the unit tests and PowerShell commands to extract and aggregate the generated test results.
+
+**Why It Worked:**
+
+Reading the generated XML reports provided measurable evidence of the application's automated test results across its validation, networking, location, statistics and localisation functionality.
+
+**How I Verified It:**
+
+I executed the commands and confirmed that all 61 unit tests across 12 test classes passed, with zero failures, zero errors and zero skipped tests.
+
+---
+
+## Entry 39 — Database Integrity Verification
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Verify that deleting and restoring a sighting preserves its original database identity and timestamps, and that editing an existing sighting preserves its creation timestamp while updating its modification timestamp.
+
+**AI Response:**
+
+The AI response was to use Android Studio's Database Inspector with live updates enabled and compare the stored records before and after performing deletion, restoration and editing operations through the application.
+
+**Why It Worked:**
+
+Inspecting the underlying Room database provided direct evidence that the application maintained record identity and correctly handled timestamp updates.
+
+**How I Verified It:**
+
+I inspected the sightings table using Database Inspector. The restored sighting retained its original ID and timestamps. Editing the sighting preserved its original ID and creation timestamp, updated its modification timestamp and stored the new notes without creating an additional record.
+
+---
+
+## Entry 40 — Final Application Regression Review
+
+**Date:** 27/11/2026
+
+**Prompt / Request:**
+
+Review the application's functional testing results from the previous implementation milestones and identify outstanding verification requirements before submission.
+
+**AI Response:**
+
+The AI response was to organise the verification into automated testing, database integrity, functional regression, localisation and accessibility categories, using the existing milestone test results to avoid unnecessary repetition.
+
+**Why It Worked:**
+
+Reviewing previously completed tests alongside the final automated test results provided a consolidated overview of the application's verified functionality.
+
+**How I Verified It:**
+
+I reviewed the successful build results and previously completed manual tests covering sighting creation, editing, deletion, Undo, Journal filtering, species discovery, GPS controls, Dashboard statistics and persistent English and Arabic language switching. The final unit test suite passed successfully. Extended accessibility, rotation, approximate GPS acquisition and a fresh instrumented test run remain outstanding.
+
+---
