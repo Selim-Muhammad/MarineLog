@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">اكتشف. سجّل. استكشف.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_journal">السجل</string>
+    <string name="nav_explore">استكشاف</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Sightings -->
+    <string name="my_sightings">مشاهداتي</string>
+    <string name="add_sighting">إضافة مشاهدة</string>
+    <string name="edit_sighting">تعديل المشاهدة</string>
+    <string name="delete_sighting">حذف المشاهدة</string>
+    <string name="save_sighting">حفظ المشاهدة</string>
+    <string name="no_sightings">لم تُسجَّل أي مشاهدات بعد</string>
+
+    <!-- Sighting fields -->
+    <string name="species_name">اسم النوع</string>
+    <string name="location">الموقع</string>
+    <string name="date">التاريخ</string>
+    <string name="notes">ملاحظات</string>
+    <string name="category">الفئة</string>
+
+    <!-- Species Explorer -->
+    <string name="species_explorer">مستكشف الأنواع</string>
+    <string name="search_species">ابحث عن الأنواع البحرية</string>
+    <string name="species_details">تفاصيل النوع</string>
+
+    <!-- Actions -->
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="undo">تراجع</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="action_next">التالي</string>
+    <string name="action_ok">حسنًا</string>
+
+    <!-- Settings -->
+    <string name="language">اللغة</string>
+    <string name="english">الإنجليزية</string>
+    <string name="arabic">العربية</string>
+    <string name="dark_mode">الوضع الداكن</string>
+
+    <!-- Dashboard -->
+    <string name="welcome_title">مرحبًا بك في MarineLog</string>
+    <string name="welcome_message">دفترك لاكتشاف الحياة البحرية</string>
+    <string name="total_sightings">إجمالي المشاهدات</string>
+    <string name="species_discovered">الأنواع المكتشفة</string>
+
+    <!-- Screen titles -->
+    <string name="title_journal">سجل المشاهدات</string>
+    <string name="title_new_sighting">مشاهدة جديدة</string>
+    <string name="title_explore">استكشاف الأنواع</string>
+    <string name="title_settings">الإعدادات</string>
+
+    <!-- Accessibility -->
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_clear_search">مسح البحث</string>
+    <string name="cd_choose_date_time">اختر تاريخ ووقت المشاهدة</string>
+    <string name="cd_delete_sighting">حذف مشاهدة \u2068%1$s\u2069</string>
+
+    <!-- Temporary placeholders -->
+    <string name="placeholder_label">مخطط له – لم يُنفَّذ بعد</string>
+    <string name="placeholder_dashboard">ستظهر هنا الإحصاءات المتحركة والمخطط الشهري وأحدث المشاهدات بعد ربط قاعدة بيانات Room.</string>
+    <string name="placeholder_journal">ستظهر هنا قائمة المشاهدات المخزنة في Room مع البحث والتصفية والتعديل والحذف.</string>
+    <string name="placeholder_add_edit">سيظهر هنا نموذج المشاهدة (النوع، تاريخ المشاهدة، الملاحظات، الموقع الحالي الاختياري) مع التحقق من صحة الإدخال.</string>
+    <string name="placeholder_explorer">ستظهر هنا نتائج البحث من واجهة WoRMS للأنواع البحرية، مع مرشحات المجموعات وحالات التحميل والنتائج الفارغة والأخطاء.</string>
+    <string name="placeholder_detail">ستظهر هنا تفاصيل التصنيف المحمّلة من واجهة WoRMS.</string>
+    <string name="placeholder_settings">سيظهر هنا اختيار اللغة (الإنجليزية / العربية) ومعلومات الخصوصية.</string>
+
+    <!-- Temporary navigation test controls -->
+    <string name="nav_test_heading">اختبار التنقل</string>
+    <string name="nav_test_note">أزرار مؤقتة لاختبار مسارات التنقل. لا يتم تحميل أي بيانات أو حفظها.</string>
+    <string name="nav_test_edit">فتح مسار تعديل المشاهدة رقم %1$d</string>
+    <string name="nav_test_species">فتح تفاصيل النوع (مثال: AphiaID %1$d)</string>
+    <string name="nav_test_log_sighting">تسجيل مشاهدة لهذا النوع</string>
+    <string name="example_species_name">نوع للتجربة</string>
+
+    <!-- Route argument display -->
+    <string name="route_info_heading">معاملات المسار المستلمة</string>
+    <string name="route_info_mode_add">الوضع: إضافة مشاهدة جديدة</string>
+    <string name="route_info_mode_edit">الوضع: تعديل المشاهدة رقم %1$d</string>
+    <string name="route_info_species">النوع المعبّأ مسبقًا: \u2068%1$s\u2069</string>
+    <string name="route_info_aphia">رقم AphiaID: %1$d</string>
+
+    <!-- Sightings Journal -->
+    <string name="search_journal_hint">ابحث في الأنواع أو الملاحظات</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_this_month">هذا الشهر</string>
+    <string name="filter_with_location">مع الموقع</string>
+
+    <plurals name="journal_count">
+        <item quantity="zero">%d مشاهدة · الأحدث أولًا</item>
+        <item quantity="one">%d مشاهدة · الأحدث أولًا</item>
+        <item quantity="two">%d مشاهدتان · الأحدث أولًا</item>
+        <item quantity="few">%d مشاهدات · الأحدث أولًا</item>
+        <item quantity="many">%d مشاهدةً · الأحدث أولًا</item>
+        <item quantity="other">%d مشاهدة · الأحدث أولًا</item>
+    </plurals>
+
+    <string name="journal_empty_message">اضغط على + لتسجيل أول مشاهدة للحياة البحرية.</string>
+    <string name="journal_no_results">لا توجد مشاهدات تطابق البحث أو عامل التصفية.</string>
+    <string name="location_none">بلا موقع</string>
+    <string name="coordinates_format">\u2066%1$.5f، %2$.5f\u2069</string>
+
+    <!-- Delete and Undo -->
+    <string name="dialog_delete_title">حذف هذه المشاهدة؟</string>
+    <string name="dialog_delete_message">ستُحذف مشاهدة \u2068%1$s\u2069 (\u2068%2$s\u2069) من سجلك.</string>
+    <string name="msg_sighting_deleted">تم حذف مشاهدة \u2068%1$s\u2069</string>
+    <string name="error_delete_failed">تعذّر حذف المشاهدة. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_restore_failed">تعذّرت استعادة المشاهدة.</string>
+
+    <!-- Add / Edit Sighting form -->
+    <string name="field_species_required">اسم النوع *</string>
+    <string name="helper_species">مطلوب · من ٢ إلى ٨٠ حرفًا</string>
+    <string name="field_observed_at_required">تاريخ ووقت المشاهدة *</string>
+    <string name="helper_observed_at">لا يمكن أن يكون في المستقبل</string>
+    <string name="field_notes">ملاحظات (اختياري)</string>
+    <string name="section_location">الموقع (اختياري)</string>
+    <string name="action_remove_location">إزالة الموقع</string>
+
+    <!-- Validation messages -->
+    <string name="error_species_blank">أدخل اسم النوع</string>
+    <string name="error_species_too_short">يجب ألا يقل اسم النوع عن حرفين</string>
+    <string name="error_species_too_long">يجب ألا يزيد اسم النوع على ٨٠ حرفًا</string>
+    <string name="error_observed_in_future">لا يمكن أن يكون تاريخ ووقت المشاهدة في المستقبل</string>
+    <string name="error_notes_too_long">يجب ألا تزيد الملاحظات على ٥٠٠ حرف</string>
+    <string name="error_location_incomplete">يجب تعيين خط العرض وخط الطول معًا أو تركهما فارغين معًا</string>
+    <string name="error_location_out_of_range">الإحداثيات خارج النطاق المسموح</string>
+
+    <!-- Form results -->
+    <string name="msg_sighting_saved">تم حفظ المشاهدة</string>
+    <string name="msg_changes_saved">تم حفظ التغييرات</string>
+    <string name="msg_sighting_not_found">لم يتم العثور على المشاهدة. ربما تم حذفها.</string>
+    <string name="error_save_failed">تعذّر حفظ المشاهدة. تم الاحتفاظ بما أدخلته – يُرجى المحاولة مرة أخرى.</string>
+
+    <!-- Unsaved changes -->
+    <string name="dialog_discard_title">تجاهل التغييرات؟</string>
+    <string name="dialog_discard_message">ستفقد التغييرات غير المحفوظة على هذه المشاهدة.</string>
+    <string name="action_discard">تجاهل</string>
+    <string name="action_keep_editing">متابعة التعديل</string>
+    <string name="error_load_failed">تعذّر تحميل المشاهدة. يُرجى المحاولة مرة أخرى.</string>
+
+    <!-- Species Explorer -->
+    <string name="explorer_search_hint">ابحث بالاسم الشائع بالإنجليزية، مثل dolphin</string>
+    <string name="explorer_idle_title">اكتشف الأنواع البحرية</string>
+    <string name="explorer_idle_message">ابحث في السجل العالمي للأنواع البحرية (WoRMS) بالاسم الشائع بالإنجليزية – مثل dolphin أو octopus أو basking shark.</string>
+    <string name="explorer_loading">جارٍ البحث في WoRMS…</string>
+    <string name="explorer_empty">لم يُعثر على أنواع بحرية تطابق «\u2068%1$s\u2069». تحقّق من الإملاء أو جرّب اسمًا أعم.</string>
+    <string name="explorer_result_count">عرض %1$d من أصل %2$d من الأصناف البحرية · المصدر: WoRMS</string>
+    <string name="explorer_page_limit">تستند النتائج إلى أول ٥٠ نتيجة من WoRMS.</string>
+    <string name="chip_with_count">%1$s (%2$d)</string>
+
+    <!-- Species groups -->
+    <string name="group_all">الكل</string>
+    <string name="group_mammals">الثدييات</string>
+    <string name="group_fish">الأسماك</string>
+    <string name="group_sharks_rays">أسماك القرش والراي</string>
+    <string name="group_reptiles">الزواحف</string>
+    <string name="group_birds">الطيور</string>
+    <string name="group_molluscs">الرخويات</string>
+    <string name="group_cnidarians">قناديل البحر والمرجان</string>
+    <string name="group_arthropods">مفصليات الأرجل</string>
+    <string name="group_other">أخرى</string>
+
+    <!-- Network errors -->
+    <string name="error_offline_title">لا يوجد اتصال</string>
+    <string name="error_offline_message">تعذّر على MarineLog الوصول إلى خدمة الأنواع. سجل مشاهداتك ما زال يعمل دون اتصال.</string>
+    <string name="error_timeout_title">انتهت مهلة الطلب</string>
+    <string name="error_timeout_message">لم تستجب خدمة الأنواع خلال ١٠ ثوانٍ.</string>
+    <string name="error_server_title">خطأ في خدمة الأنواع</string>
+    <string name="error_server_message">أعادت خدمة الأنواع خطأً (HTTP %1$d). يُرجى المحاولة لاحقًا.</string>
+    <string name="error_malformed_title">بيانات غير متوقعة</string>
+    <string name="error_malformed_message">أرسلت خدمة الأنواع بيانات تعذّر على MarineLog قراءتها.</string>
+    <string name="error_not_found_title">لم يُعثر على النوع</string>
+    <string name="error_not_found_message">تعذّر العثور على هذا النوع في WoRMS.</string>
+
+    <!-- Species Details -->
+    <string name="detail_loading">جارٍ تحميل تفاصيل النوع…</string>
+    <string name="detail_aphia_id">رقم AphiaID: %1$d</string>
+    <string name="detail_classification">التصنيف</string>
+    <string name="detail_show_full">عرض التصنيف الكامل (عدد المراتب: %1$d)</string>
+    <string name="detail_show_main">عرض المراتب الرئيسية فقط</string>
+    <string name="detail_partial_classification">التصنيف الكامل غير متاح. يتم عرض معلومات التصنيف المتوفرة.</string>
+    <string name="detail_habitat">الموطن</string>
+    <string name="habitat_marine">بحري</string>
+    <string name="habitat_brackish">مياه قليلة الملوحة</string>
+    <string name="habitat_freshwater">مياه عذبة</string>
+    <string name="habitat_terrestrial">بري</string>
+    <string name="habitat_yes">نعم</string>
+    <string name="habitat_no">لا</string>
+    <string name="habitat_unknown">غير معروف</string>
+    <string name="detail_log_sighting">تسجيل مشاهدة لهذا النوع</string>
+    <string name="detail_attribution">بيانات الأنواع: السجل العالمي للأنواع البحرية (marinespecies.org)</string>
+    <string name="cd_search">بحث</string>
+
+    <!-- Location capture -->
+    <string name="location_optional_note">اختياري. يُلتقط موقعك مرة واحدة فقط عند الضغط على الزر – ولا يُتتبَّع أبدًا في الخلفية.</string>
+    <string name="action_use_current_location">استخدام الموقع الحالي</string>
+    <string name="action_update_location">تحديث الموقع الحالي</string>
+    <string name="action_app_settings">إعدادات التطبيق</string>
+    <string name="action_location_settings">إعدادات الموقع</string>
+    <string name="location_locating">جارٍ تحديد موقعك…</string>
+    <string name="location_accuracy">الدقة ±%1$d م</string>
+    <string name="location_approximate">موقع تقريبي (الموقع الدقيق غير مسموح)</string>
+    <string name="location_error_permission">لم يُمنح إذن الموقع. يمكنك حفظ هذه المشاهدة دون إحداثيات.</string>
+    <string name="location_error_disabled">خدمات الموقع متوقفة. شغّلها أو احفظ هذه المشاهدة دون إحداثيات.</string>
+    <string name="location_error_unavailable">تعذّر تحديد موقعك الآن. حاول مرة أخرى أو احفظ دون إحداثيات.</string>
+    <string name="location_error_timeout">استغرق تحديد موقعك أكثر من ١٠ ثوانٍ. حاول مرة أخرى أو احفظ دون إحداثيات.</string>
+
+    <!-- Dashboard statistics -->
+    <string name="stat_sightings">المشاهدات</string>
+    <string name="stat_species">الأنواع</string>
+    <string name="stat_this_month">هذا الشهر</string>
+    <string name="stat_content_description">%1$s: %2$d</string>
+    <string name="chart_title">المشاهدات شهريًا</string>
+    <string name="chart_subtitle">آخر ٦ أشهر · الشهر الحالي مميَّز</string>
+    <string name="chart_empty">لا توجد مشاهدات في آخر ٦ أشهر بعد.</string>
+    <string name="chart_bar_description">%1$s: %2$d</string>
+    <string name="chart_content_description">المشاهدات شهريًا. %1$s</string>
+    <string name="recent_title">أحدث المشاهدات</string>
+    <string name="action_see_all">عرض الكل</string>
+    <string name="recent_empty">لا توجد مشاهدات بعد. اضغط على «إضافة مشاهدة» لتسجيل أول مشاهدة.</string>
+    <string name="dashboard_load_failed">تعذّر تحميل إحصاءاتك. يُرجى إعادة فتح MarineLog.</string>
+
+    <!-- Lists -->
+    <string name="list_separator">"، "</string>
+
+    <!-- Settings screen -->
+    <string name="settings_section_language">اللغة</string>
+    <string name="settings_lang_english_desc">الإنجليزية · تخطيط من اليسار إلى اليمين</string>
+    <string name="settings_lang_arabic_desc">العربية · تخطيط من اليمين إلى اليسار</string>
+    <string name="settings_language_note">يعيد MarineLog فتح شاشاته باللغة المختارة. لا تتغير مشاهداتك.</string>
+    <string name="settings_section_privacy">الخصوصية والبيانات</string>
+    <string name="settings_privacy_storage_title">مخزّنة على هذا الجهاز</string>
+    <string name="settings_privacy_storage_body">تُحفظ المشاهدات محليًا باستخدام Room. لا حاجة إلى حساب أو تسجيل دخول.</string>
+    <string name="settings_privacy_location_title">الموقع عند الطلب فقط</string>
+    <string name="settings_privacy_location_body">يُلتقط موقعك مرة واحدة فقط عند الضغط على «استخدام الموقع الحالي»، ولا يُتتبَّع أبدًا في الخلفية.</string>
+    <string name="settings_privacy_network_title">الإنترنت للبحث عن الأنواع فقط</string>
+    <string name="settings_privacy_network_body">يستخدم MarineLog الإنترنت لاستكشاف الأنواع عبر WoRMS. لا يرسل التطبيق مشاهداتك إلى WoRMS.</string>
+    <string name="settings_section_about">حول التطبيق</string>
+    <string name="settings_about_version">MarineLog – الإصدار %1$s</string>
+    <string name="settings_about_body">بيانات الأنواع من السجل العالمي للأنواع البحرية (WoRMS).</string>
+
+    <!-- Taxonomic ranks -->
+    <string name="rank_kingdom">مملكة</string>
+    <string name="rank_subkingdom">تحت مملكة</string>
+    <string name="rank_infrakingdom">دون مملكة</string>
+    <string name="rank_phylum">شعبة</string>
+    <string name="rank_subphylum">تحت شعبة</string>
+    <string name="rank_infraphylum">دون شعبة</string>
+    <string name="rank_superclass">فوق طائفة</string>
+    <string name="rank_class">طائفة</string>
+    <string name="rank_subclass">تحت طائفة</string>
+    <string name="rank_infraclass">دون طائفة</string>
+    <string name="rank_superorder">فوق رتبة</string>
+    <string name="rank_order">رتبة</string>
+    <string name="rank_suborder">تحت رتبة</string>
+    <string name="rank_infraorder">دون رتبة</string>
+    <string name="rank_superfamily">فوق فصيلة</string>
+    <string name="rank_family">فصيلة</string>
+    <string name="rank_subfamily">تحت فصيلة</string>
+    <string name="rank_tribe">قبيلة</string>
+    <string name="rank_genus">جنس</string>
+    <string name="rank_subgenus">تحت جنس</string>
+    <string name="rank_species">نوع</string>
+    <string name="rank_subspecies">تحت نوع</string>
+
+    <!-- Taxonomic status -->
+    <string name="status_accepted">مقبول</string>
+    <string name="status_unaccepted">غير مقبول</string>
+    <string name="status_uncertain">غير مؤكد</string>
+    <string name="status_temporary_name">اسم مؤقت</string>
+    <string name="status_nomen_dubium">اسم مشكوك فيه</string>
+    <string name="status_alternate_representation">تمثيل بديل</string>
+</resources>

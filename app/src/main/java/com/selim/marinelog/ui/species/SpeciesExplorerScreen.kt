@@ -376,7 +376,7 @@ private fun SpeciesResultCard(
                     )
 
                     species.rank?.let {
-                        InfoChip(it)
+                        InfoChip(localizedRank(it))
                     }
                 }
             }

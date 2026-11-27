@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MarineLog</string>
+    <string name="app_name" translatable="false">MarineLog</string>
     <string name="app_tagline">Discover. Record. Explore.</string>
 
     <!-- Navigation -->
@@ -116,7 +116,7 @@
     <string name="field_observed_at_required">Observed date &amp; time *</string>
     <string name="helper_observed_at">Cannot be in the future</string>
     <string name="field_notes">Notes (optional)</string>
-    <string name="char_counter">%1$d/%2$d</string>
+    <string name="char_counter" translatable="false">%1$d/%2$d</string>
     <string name="section_location">Location (optional)</string>
     <string name="action_remove_location">Remove location</string>
 
@@ -210,7 +210,7 @@
     <string name="location_error_timeout">Getting your location took longer than 10 seconds. Try again, or save without coordinates.</string>
 
     <!-- Dashboard statistics -->
-    <string name="number_format">%1$d</string>
+    <string name="number_format" translatable="false">%1$d</string>
     <string name="stat_sightings">Sightings</string>
     <string name="stat_species">Species</string>
     <string name="stat_this_month">This month</string>
@@ -224,4 +224,57 @@
     <string name="action_see_all">See all</string>
     <string name="recent_empty">No sightings yet. Tap Add Sighting to record your first one.</string>
     <string name="dashboard_load_failed">Could not load your statistics. Please reopen MarineLog.</string>
+
+    <!-- Lists -->
+    <string name="list_separator">", "</string>
+
+    <!-- Settings screen -->
+    <string name="language_name_english" translatable="false">English</string>
+    <string name="language_name_arabic" translatable="false">العربية</string>
+    <string name="settings_section_language">Language</string>
+    <string name="settings_lang_english_desc">English · left-to-right layout</string>
+    <string name="settings_lang_arabic_desc">Arabic · right-to-left layout</string>
+    <string name="settings_language_note">MarineLog reopens its screens in the chosen language. Your sightings are not changed.</string>
+    <string name="settings_section_privacy">Privacy &amp; data</string>
+    <string name="settings_privacy_storage_title">Stored on this device</string>
+    <string name="settings_privacy_storage_body">Sightings are saved locally with Room. No account or login is needed.</string>
+    <string name="settings_privacy_location_title">Location on request only</string>
+    <string name="settings_privacy_location_body">Your position is captured once, only when you tap “Use current location”. It is never tracked in the background.</string>
+    <string name="settings_privacy_network_title">Internet for species search only</string>
+    <string name="settings_privacy_network_body">MarineLog uses the internet for WoRMS species discovery. MarineLog does not upload your sightings to WoRMS.</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_version">MarineLog %1$s</string>
+    <string name="settings_about_body">Species data from the World Register of Marine Species (WoRMS).</string>
+
+    <!-- Taxonomic ranks -->
+    <string name="rank_kingdom">Kingdom</string>
+    <string name="rank_subkingdom">Subkingdom</string>
+    <string name="rank_infrakingdom">Infrakingdom</string>
+    <string name="rank_phylum">Phylum</string>
+    <string name="rank_subphylum">Subphylum</string>
+    <string name="rank_infraphylum">Infraphylum</string>
+    <string name="rank_superclass">Superclass</string>
+    <string name="rank_class">Class</string>
+    <string name="rank_subclass">Subclass</string>
+    <string name="rank_infraclass">Infraclass</string>
+    <string name="rank_superorder">Superorder</string>
+    <string name="rank_order">Order</string>
+    <string name="rank_suborder">Suborder</string>
+    <string name="rank_infraorder">Infraorder</string>
+    <string name="rank_superfamily">Superfamily</string>
+    <string name="rank_family">Family</string>
+    <string name="rank_subfamily">Subfamily</string>
+    <string name="rank_tribe">Tribe</string>
+    <string name="rank_genus">Genus</string>
+    <string name="rank_subgenus">Subgenus</string>
+    <string name="rank_species">Species</string>
+    <string name="rank_subspecies">Subspecies</string>
+
+    <!-- Taxonomic status -->
+    <string name="status_accepted">Accepted</string>
+    <string name="status_unaccepted">Unaccepted</string>
+    <string name="status_uncertain">Uncertain</string>
+    <string name="status_temporary_name">Temporary name</string>
+    <string name="status_nomen_dubium">Doubtful name</string>
+    <string name="status_alternate_representation">Alternate representation</string>
 </resources>

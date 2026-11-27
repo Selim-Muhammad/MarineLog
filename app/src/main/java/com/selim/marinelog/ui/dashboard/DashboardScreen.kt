@@ -41,6 +41,7 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import com.selim.marinelog.ui.components.localizedMonthYearFormatter
 
 private const val COUNTER_DURATION_MS = 900
 private const val BAR_DURATION_MS = 700
@@ -334,7 +335,7 @@ private fun MonthlyChartCard(
     val locale = LocalConfiguration.current.locales[0]
 
     val monthYearFormatter = remember(locale) {
-        DateTimeFormatter.ofPattern("MMMM yyyy", locale)
+        localizedMonthYearFormatter(locale)
     }
 
     val maxCount = monthly.maxOfOrNull { it.count } ?: 0
@@ -353,7 +354,9 @@ private fun MonthlyChartCard(
 
     val chartDescription = stringResource(
         R.string.chart_content_description,
-        barDescriptions.joinToString(", ")
+        barDescriptions.joinToString(
+            stringResource(R.string.list_separator)
+        )
     )
 
     Card(

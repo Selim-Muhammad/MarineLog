@@ -44,6 +44,7 @@ import com.selim.marinelog.R
 import com.selim.marinelog.model.SpeciesDetail
 import com.selim.marinelog.model.TaxonRank
 import com.selim.marinelog.ui.AppViewModelProvider
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,7 +107,7 @@ private fun DetailContent(
     }
 
     val mainRanks = detail.classification.filter {
-        it.rank.lowercase() in MAIN_RANKS
+        it.rank.lowercase(Locale.ROOT) in MAIN_RANKS
     }.ifEmpty {
         detail.classification
     }
@@ -151,9 +152,13 @@ private fun DetailContent(
         ) {
             InfoChip(stringResource(detail.group.labelRes()))
 
-            detail.rank?.let { InfoChip(it) }
+            detail.rank?.let {
+                InfoChip(localizedRank(it))
+            }
 
-            detail.status?.let { InfoChip(it) }
+            detail.status?.let {
+                InfoChip(localizedStatus(it))
+            }
 
             InfoChip(
                 stringResource(
@@ -302,7 +307,7 @@ private fun RankRow(rank: TaxonRank) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            text = rank.rank,
+            text = localizedRank(rank.rank),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(0.45f)
